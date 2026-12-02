@@ -1,164 +1,535 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services - EcoTech Solutions</title>
-  <link rel="stylesheet" href="../css/Style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - EcoTech Solutions</title>
+
+    <link rel="stylesheet" href="../css/Style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <style>
+        /* GALLERY */
+        .gallery-section {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .gallery-section h1 {
+            margin-bottom: 10px;
+        }
+
+        .gallery-description {
+            margin-bottom: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .gallery-trigger {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-trigger:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .gallery-trigger img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .gallery-trigger span {
+            display: block;
+            padding-top: 12px;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+
+        /* LIGHTBOX */
+        .lightbox[hidden] {
+            display: none !important;
+        }
+
+        .lightbox.show {
+            display: flex !important;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            width: 100%;
+            height: 100%;
+            padding: 70px 80px;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            text-align: center;
+        }
+
+        #lightbox-image {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            margin: auto;
+            object-fit: contain;
+            border: 3px solid white;
+            border-radius: 10px;
+        }
+
+        #lightbox-caption,
+        #image-counter {
+            color: white;
+            margin-top: 12px;
+            font-size: 18px;
+        }
+
+        .lightbox button {
+            position: absolute;
+            color: white;
+            background: #2e8b57;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 100000;
+        }
+
+        .lightbox button:hover {
+            background: #43a047;
+        }
+
+        .lightbox .close {
+            top: 20px;
+            right: 20px;
+        }
+
+        .lightbox .prev {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lightbox .next {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        body.lightbox-open {
+            overflow: hidden;
+        }
+
+        /* SERVICES */
+        .services-section {
+            padding: 30px;
+        }
+
+        .services-list {
+            max-width: 900px;
+            margin: 20px auto;
+            line-height: 2;
+        }
+
+        /* MOBILE */
+        @media screen and (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .lightbox.show {
+                padding: 70px 55px;
+            }
+
+            .lightbox-content {
+                max-width: 100%;
+            }
+
+            #lightbox-image {
+                max-height: 65vh;
+            }
+
+            .lightbox button {
+                width: 42px;
+                height: 42px;
+                font-size: 22px;
+            }
+
+            .lightbox .prev {
+                left: 5px;
+            }
+
+            .lightbox .next {
+                right: 5px;
+            }
+
+            .lightbox .close {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header>
-    <img src="../Assets/logo.avif" alt="EcoTech Solutions Logo" width="200" height="150">
-    <nav class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="service.html">Services</a>
-      <a href="Enquiry.html">Enquiries</a>
-      <a href="contect.html">Contact Us</a>
-    </nav>
-    <div class="hamburger">
-      <span></span><span></span><span></span><span></span>
+
+    <!-- HEADER -->
+    <header>
+        <img src="../Assets/logo.avif"
+             alt="EcoTech Solutions Logo"
+             width="200"
+             height="150">
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="service.html">Services</a>
+            <a href="Enquiry.html">Enquiries</a>
+            <a href="contect.html">Contact Us</a>
+        </nav>
+
+        <div class="hamburger" aria-label="Toggle navigation"
+             aria-expanded="false" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- INTRODUCTION -->
+        <section>
+            <h1>Welcome to Our Services</h1>
+
+            <p style="text-align:center; padding:20px;">
+                At EcoTech Solutions, we provide innovative and eco-friendly
+                digital services that empower businesses to grow sustainably.
+                Explore our key offerings below.
+            </p>
+
+            <hr>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services-section">
+            <h1>Our Services</h1>
+
+            <ul class="services-list">
+                <li>
+                    <strong>Green Web Development</strong> –
+                    Responsive websites built with sustainable hosting
+                    and optimized performance.
+                </li>
+
+                <li>
+                    <strong>Eco-friendly IT Consulting</strong> –
+                    Helping businesses adopt digital practices that
+                    reduce environmental impact.
+                </li>
+
+                <li>
+                    <strong>Cloud & Data Solutions</strong> –
+                    Energy-efficient cloud storage and secure data management.
+                </li>
+
+                <li>
+                    <strong>Sustainable Digital Marketing</strong> –
+                    SEO and content strategies that highlight
+                    eco-conscious branding.
+                </li>
+
+                <li>
+                    <strong>Analytics & KPI Tracking</strong> –
+                    Tools to measure traffic, conversions, and engagement.
+                </li>
+            </ul>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="gallery-section">
+
+            <h1>Our Gallery</h1>
+
+            <p class="gallery-description">
+                Meet our dedicated team at EcoTech Solutions.
+                Click any photograph to enlarge it.
+            </p>
+
+            <div class="gallery">
+
+                <button type="button" class="gallery-trigger">
+                    <img src="../Assets/OIP (WORKER 1).webp"
+                         alt="CEO Jack Mabaso">
+                    <span>CEO Jack Mabaso</span>
+                </button>
+
+                <button type="button" class="gallery-trigger">
+                    <img src="../Assets/OIP (WORKER TWO).webp"
+                         alt="CEO Mendison Becam">
+                    <span>CEO Mendison Becam</span>
+                </button>
+
+                <button type="button" class="gallery-trigger">
+                    <img src="../Assets/OIP (WORKER 4).webp"
+                         alt="Assistant CEO Jack Jr Mabaso">
+                    <span>Assistant CEO Jack Jr Mabaso</span>
+                </button>
+
+                <button type="button" class="gallery-trigger">
+                    <img src="../Assets/OIP (WORKER 5).webp"
+                         alt="Service Supervisor Azana Tshikwezi">
+                    <span>Service Supervisor Azana Tshikwezi</span>
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox"
+         class="lightbox"
+         aria-hidden="true"
+         hidden>
+
+        <button type="button"
+                class="close"
+                aria-label="Close image">&times;</button>
+
+        <button type="button"
+                class="prev"
+                aria-label="Previous image">&#10094;</button>
+
+        <div class="lightbox-content">
+            <img id="lightbox-image"
+                 src=""
+                 alt="Enlarged gallery image">
+
+            <p id="lightbox-caption"></p>
+            <p id="image-counter"></p>
+        </div>
+
+        <button type="button"
+                class="next"
+                aria-label="Next image">&#10095;</button>
+
     </div>
-  </header>
 
-  <main>
-    <section>
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            &copy; 2026 EcoTech Solutions |
+            Designed with sustainability in mind
+        </p>
 
-<section class="gallery-section">
-    <h1>Our Gallery</h1>
-    <p>Explore our eco-friendly technology and digital solutions.</p>
+        <div class="socials">
+            <a href="https://facebook.com/ecotech"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-facebook-f"></i>
+            </a>
 
-    <div class="gallery">
-        <img src="../Assets/OIP (WORKER 1).webp" alt="CEO Jack Mabaso"width="410" height="180"
-             onclick="openLightbox(0)">
-        <img src="../Assets/OIP (WORKER TWO).webp" alt="CEE Mendison Becam"width="410" height="180"
-             onclick="openLightbox(1)">
-        <img src="../Assets/OIP (WORKER 4).webp" alt="Assitence CEO Jack jr Mabaso"width="410" height="180"
-             onclick="openLightbox(2)">
-        <img src="../Assets/OIP (WORKER 5).webp" alt="Service Supperviser Azana Tshikwezi"width="410" height="180"
-             onclick="openLightbox(3)">
-    </div>
-</section>
+            <a href="https://instagram.com/ecotech"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
 
-<div id="lightbox" class="lightbox">
-    <button class="close" onclick="closeLightbox()">&times;</button>
-    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+        <div class="timestamp" id="time"></div>
+    </footer>
 
-    <img id="lightbox-image" src="" alt="Enlarged gallery image">
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
 
-    <button class="next" onclick="changeImage(1)">&#10095;</button>
+            // NAVIGATION MENU
+            const hamburger = document.querySelector(".hamburger");
+            const navLinks = document.querySelector(".nav-links");
 
-    <p id="image-counter"></p>
-</div>
-      <p style="text-align: center;">
-        At EcoTech Solutions, we provide innovative and eco‑friendly digital services 
-        that empower businesses to grow sustainably. Explore our key offerings below.
-      </p>
-      <hr/>
-    </section>
+            if (hamburger && navLinks) {
+                function toggleMenu() {
+                    navLinks.classList.toggle("active");
+                    hamburger.classList.toggle("active");
 
-    <section>
-      <h1>Our Services</h1>
-      <ul>
-        <li><strong>Green Web Development</strong> – Responsive websites built with sustainable hosting and optimized performance.</li>
-        <li><strong>Eco‑friendly IT Consulting</strong> – Helping businesses adopt digital practices that reduce environmental impact.</li>
-        <li><strong>Cloud & Data Solutions</strong> – Energy‑efficient cloud storage and secure data management.</li>
-        <li><strong>Sustainable Digital Marketing</strong> – SEO and content strategies that highlight eco‑conscious branding.</li>
-        <li><strong>Analytics & KPI Tracking</strong> – Tools to measure traffic, conversions, and engagement effectively.</li>
-      </ul>
-    </section>
-  </main>
+                    hamburger.setAttribute(
+                        "aria-expanded",
+                        hamburger.classList.contains("active")
+                    );
+                }
 
-  <footer>
-    <p>&copy; 2026 EcoTech Solutions | Designed with sustainability in mind</p>
-    <div class="socials">
-      <a href="https://facebook.com/ecotech" target="_blank"><i class="fab fa-facebook-f"></i></a>
-      <a href="https://instagram.com/ecotech" target="_blank"><i class="fab fa-instagram"></i></a>
-    </div>
-    <div class="timestamp" id="time"></div>
-  </footer>
+                hamburger.addEventListener("click", toggleMenu);
 
-  <script>
+                hamburger.addEventListener("keydown", function(event) {
+                    if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        toggleMenu();
+                    }
+                });
+            }
 
-const galleryImages = document.querySelectorAll(".gallery img");
+            // GALLERY AND LIGHTBOX
+            const galleryButtons =
+                document.querySelectorAll(".gallery-trigger");
 
-let currentImage = 0;
+            const lightbox = document.getElementById("lightbox");
+            const lightboxImage =
+                document.getElementById("lightbox-image");
+            const caption =
+                document.getElementById("lightbox-caption");
+            const counter =
+                document.getElementById("image-counter");
 
-function openLightbox(index) {
-    currentImage = index;
+            let currentImage = 0;
 
-    document.getElementById("lightbox").classList.add("show");
+            function updateImage() {
+                const selectedButton = galleryButtons[currentImage];
+                const image = selectedButton.querySelector("img");
+                const name = selectedButton.querySelector("span");
 
-    updateLightbox();
-}
+                lightboxImage.src = image.src;
+                lightboxImage.alt = image.alt;
 
-function closeLightbox() {
-    document.getElementById("lightbox").classList.remove("show");
-}
+                caption.textContent =
+                    name ? name.textContent : image.alt;
 
-function changeImage(direction) {
-    currentImage += direction;
+                counter.textContent =
+                    (currentImage + 1) + " of " + galleryButtons.length;
+            }
 
-    if (currentImage >= galleryImages.length) {
-        currentImage = 0;
-    }
+            function openLightbox(index) {
+                if (!galleryButtons.length) return;
 
-    if (currentImage < 0) {
-        currentImage = galleryImages.length - 1;
-    }
+                currentImage = index;
+                updateImage();
 
-    updateLightbox();
-}
+                lightbox.hidden = false;
+                lightbox.classList.add("show");
+                lightbox.setAttribute("aria-hidden", "false");
 
-function updateLightbox() {
-    const image = galleryImages[currentImage];
+                document.body.classList.add("lightbox-open");
+            }
 
-    document.getElementById("lightbox-image").src = image.src;
-    document.getElementById("lightbox-image").alt = image.alt;
+            function closeLightbox() {
+                lightbox.classList.remove("show");
+                lightbox.hidden = true;
+                lightbox.setAttribute("aria-hidden", "true");
 
-    document.getElementById("image-counter").textContent =
-        (currentImage + 1) + " of " + galleryImages.length;
-}
+                document.body.classList.remove("lightbox-open");
+            }
 
-document.addEventListener("keydown", function(event) {
-    if (!document.getElementById("lightbox").classList.contains("show")) {
-        return;
-    }
+            function changeImage(direction) {
+                currentImage += direction;
 
-    if (event.key === "Escape") {
-        closeLightbox();
-    }
+                if (currentImage >= galleryButtons.length) {
+                    currentImage = 0;
+                }
 
-    if (event.key === "ArrowRight") {
-        changeImage(1);
-    }
+                if (currentImage < 0) {
+                    currentImage = galleryButtons.length - 1;
+                }
 
-    if (event.key === "ArrowLeft") {
-        changeImage(-1);
-    }
-});
-    // Hamburger Navigation
-    const hamburger = document.querySelector('.hamburger');
-    const navLinks = document.querySelector('.nav-links');
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      hamburger.classList.toggle('active');
-    });
+                updateImage();
+            }
 
-    // Timestamp
-    function displayTime() {
-      const now = new Date();
-      let hours = now.getHours();
-      let minutes = now.getMinutes();
-      let seconds = now.getSeconds();
-      hours = hours < 10 ? "0" + hours : hours;
-      minutes = minutes < 10 ? "0" + minutes : minutes;
-      seconds = seconds < 10 ? "0" + seconds : seconds;
-      document.getElementById("time").textContent = hours + ":" + minutes + ":" + seconds;
-    }
-    setInterval(displayTime, 1000);
-    displayTime();
-  </script>
+            // MAKE EVERY GALLERY IMAGE CLICKABLE
+            galleryButtons.forEach(function(button, index) {
+                button.addEventListener("click", function() {
+                    openLightbox(index);
+                });
+            });
+
+            // LIGHTBOX BUTTONS
+            lightbox.querySelector(".close")
+                .addEventListener("click", closeLightbox);
+
+            lightbox.querySelector(".prev")
+                .addEventListener("click", function() {
+                    changeImage(-1);
+                });
+
+            lightbox.querySelector(".next")
+                .addEventListener("click", function() {
+                    changeImage(1);
+                });
+
+            // CLOSE WHEN CLICKING THE DARK BACKGROUND
+            lightbox.addEventListener("click", function(event) {
+                if (event.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // KEYBOARD CONTROLS
+            document.addEventListener("keydown", function(event) {
+                if (lightbox.hidden) return;
+
+                if (event.key === "Escape") {
+                    closeLightbox();
+                }
+
+                if (event.key === "ArrowRight") {
+                    changeImage(1);
+                }
+
+                if (event.key === "ArrowLeft") {
+                    changeImage(-1);
+                }
+            });
+
+            // LIVE CLOCK
+            function displayTime() {
+                const timeElement = document.getElementById("time");
+
+                if (!timeElement) return;
+
+                const now = new Date();
+
+                const hours =
+                    String(now.getHours()).padStart(2, "0");
+
+                const minutes =
+                    String(now.getMinutes()).padStart(2, "0");
+
+                const seconds =
+                    String(now.getSeconds()).padStart(2, "0");
+
+                timeElement.textContent =
+                    hours + ":" + minutes + ":" + seconds;
+            }
+
+            displayTime();
+            setInterval(displayTime, 1000);
+
+        });
+    </script>
+
 </body>
 </html>
