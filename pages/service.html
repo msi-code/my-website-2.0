@@ -24,6 +24,33 @@
 
   <main>
     <section>
+
+<section class="gallery-section">
+    <h1>Our Gallery</h1>
+    <p>Explore our eco-friendly technology and digital solutions.</p>
+
+    <div class="gallery">
+        <img src="../Assets/OIP (WORKER 1).webp" alt="Jack Mabaso"
+             onclick="openLightbox(0)">
+        <img src="images/eco2.jpg" alt="Solar energy"
+             onclick="openLightbox(1)">
+        <img src="images/eco3.jpg" alt="Sustainable technology"
+             onclick="openLightbox(2)">
+        <img src="images/eco4.jpg" alt="Eco-friendly workspace"
+             onclick="openLightbox(3)">
+    </div>
+</section>
+
+<div id="lightbox" class="lightbox">
+    <button class="close" onclick="closeLightbox()">&times;</button>
+    <button class="prev" onclick="changeImage(-1)">&#10094;</button>
+
+    <img id="lightbox-image" src="" alt="Enlarged gallery image">
+
+    <button class="next" onclick="changeImage(1)">&#10095;</button>
+
+    <p id="image-counter"></p>
+</div>
       <p style="text-align: center;">
         At EcoTech Solutions, we provide innovative and eco‑friendly digital services 
         that empower businesses to grow sustainably. Explore our key offerings below.

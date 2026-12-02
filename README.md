@@ -83,7 +83,9 @@ CSS (Style.css): Added a new "Image Lightbox" section. #lightbox is a fixed, ful
 
 ---
 ## 📚 References
-- GitHub Repository: [msi-code/my-website-2.0](https://github.com/msi-code/my-website-2.0)
+GitHub Repository: msi-code/my-website-2.0
 - POE Checklist (Part 2): Independent Institute of Education, 2026 (local PDF resource)
-- Feedback for Formative 1 Part 1: Web Development (Introduction) WEDE5020, The Independent Institute of Education, 2026
-- CSS and HTML documentation: [MDN Web Docs](https://developer.mozilla.org/)
+- Part 3 — Enhancing Functionality and SEO: Web Development (Introduction) WEDE5020, The Independent - -  Institute of Education, 2026
+Feedback for Formative 1 Part 1: Web Development (Introduction) WEDE5020, The Independent Institute of Education, 2026
+Lecturer's About page example (image lightbox): Web Development (Introduction) WEDE5020, The Independent Institute of Education, 2026
+CSS and HTML documentation: MDN Web Docs
