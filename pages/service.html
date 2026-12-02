@@ -30,13 +30,13 @@
     <p>Explore our eco-friendly technology and digital solutions.</p>
 
     <div class="gallery">
-        <img src="../Assets/OIP (WORKER 1).webp" alt="CEO Jack Mabaso"width="410" height="150"
+        <img src="../Assets/OIP (WORKER 1).webp" alt="CEO Jack Mabaso"width="410" height="180"
              onclick="openLightbox(0)">
-        <img src="../Assets/OIP (WORKER TWO).webp" alt="CEE Mendison Becam"width="410" height="150"
+        <img src="../Assets/OIP (WORKER TWO).webp" alt="CEE Mendison Becam"width="410" height="180"
              onclick="openLightbox(1)">
-        <img src="../Assets/OIP (WORKER 4).webp" alt="Assitence CEO Jack jr Mabaso"width="410" height="150"
+        <img src="../Assets/OIP (WORKER 4).webp" alt="Assitence CEO Jack jr Mabaso"width="410" height="180"
              onclick="openLightbox(2)">
-        <img src="../Assets/OIP (WORKER 5).webp" alt="Service Supperviser Azana Tshikwezi"width="410" height="150"
+        <img src="../Assets/OIP (WORKER 5).webp" alt="Service Supperviser Azana Tshikwezi"width="410" height="180"
              onclick="openLightbox(3)">
     </div>
 </section>
@@ -80,6 +80,64 @@
   </footer>
 
   <script>
+
+const galleryImages = document.querySelectorAll(".gallery img");
+
+let currentImage = 0;
+
+function openLightbox(index) {
+    currentImage = index;
+
+    document.getElementById("lightbox").classList.add("show");
+
+    updateLightbox();
+}
+
+function closeLightbox() {
+    document.getElementById("lightbox").classList.remove("show");
+}
+
+function changeImage(direction) {
+    currentImage += direction;
+
+    if (currentImage >= galleryImages.length) {
+        currentImage = 0;
+    }
+
+    if (currentImage < 0) {
+        currentImage = galleryImages.length - 1;
+    }
+
+    updateLightbox();
+}
+
+function updateLightbox() {
+    const image = galleryImages[currentImage];
+
+    document.getElementById("lightbox-image").src = image.src;
+    document.getElementById("lightbox-image").alt = image.alt;
+
+    document.getElementById("image-counter").textContent =
+        (currentImage + 1) + " of " + galleryImages.length;
+}
+
+document.addEventListener("keydown", function(event) {
+    if (!document.getElementById("lightbox").classList.contains("show")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (event.key === "ArrowRight") {
+        changeImage(1);
+    }
+
+    if (event.key === "ArrowLeft") {
+        changeImage(-1);
+    }
+});
     // Hamburger Navigation
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
