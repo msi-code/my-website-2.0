@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,36 +10,40 @@
 
     <!-- SEO: Meta Description -->
     <meta name="description"
-          content="Learn about EcoTech Solutions, a South African technology company founded in 2015. Discover our story, mission and vision for sustainable digital solutions and eco-friendly technology.">
+          content="Discover EcoTech Solutions, a South African technology company founded in 2015. Learn about our story, mission, vision and commitment to sustainable digital solutions.">
 
-    <!-- SEO: Meta Keywords -->
+    <!-- SEO: Keywords -->
     <meta name="keywords"
-          content="About EcoTech Solutions, South African technology company, sustainable technology, green technology, eco-friendly digital solutions, company mission, company vision, sustainable IT services">
+          content="EcoTech Solutions, South African technology company, sustainable technology, green technology, eco-friendly digital solutions, company mission, company vision, sustainable IT services">
 
-    <!-- SEO: Author -->
+    <!-- SEO: Author and Search Engine Instructions -->
     <meta name="author" content="EcoTech Solutions">
-
-    <!-- SEO: Robots -->
     <meta name="robots" content="index, follow">
-
-    <!-- Social Media Sharing -->
-    <meta property="og:title"
-          content="About EcoTech Solutions | Our Story">
-
-    <meta property="og:description"
-          content="Discover EcoTech Solutions, our commitment to sustainability, innovation and eco-friendly digital services.">
-
-    <meta property="og:type" content="website">
-
-    <!-- Theme Colour -->
     <meta name="theme-color" content="#2e8b57">
 
+    <!-- Open Graph: Social Media Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+          content="About EcoTech Solutions | Our Story, Mission & Vision">
+    <meta property="og:description"
+          content="Discover EcoTech Solutions and our commitment to sustainability, innovation and eco-friendly digital services.">
+    <meta property="og:image" content="../Assets/logo.avif">
+
+    <!-- Twitter Sharing -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title"
+          content="About EcoTech Solutions | Our Story">
+    <meta name="twitter:description"
+          content="Learn about our mission, vision and commitment to sustainable technology.">
+    <meta name="twitter:image" content="../Assets/logo.avif">
+
     <!-- CSS -->
-    <link rel="stylesheet" href="../css/Style.css">
+    <link rel="stylesheet" href="../CSS/style.css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
 </head>
 
 <body>
@@ -55,19 +58,27 @@
 
         <!-- NAVIGATION -->
         <nav class="nav-links">
+
             <a href="../index.html">Home</a>
             <a href="about.html">About Us</a>
             <a href="service.html">Services</a>
             <a href="Enquiry.html">Enquiries</a>
             <a href="contect.html">Contact Us</a>
+
         </nav>
 
         <!-- HAMBURGER MENU -->
-        <div class="hamburger">
+        <div class="hamburger"
+             aria-label="Toggle navigation"
+             aria-expanded="false"
+             role="button"
+             tabindex="0">
+
             <span></span>
             <span></span>
             <span></span>
             <span></span>
+
         </div>
 
     </header>
@@ -156,43 +167,46 @@
 
         </section>
 
-        
-<!-- OUR CORE VALUES -->
-<section class="services-section">
+        <!-- OUR CORE VALUES -->
+        <section class="services-section">
 
-    <h1>Our Core Values</h1>
+            <h1>Our Core Values</h1>
 
-    <ul class="services-list">
+            <ul class="services-list">
 
-        <li>
-            <strong>Innovation</strong> – Developing creative and effective
-            technology solutions that help businesses grow.
-        </li>
+                <li>
+                    <strong>Innovation</strong> – Developing creative
+                    and effective technology solutions that help
+                    businesses grow.
+                </li>
 
-        <li>
-            <strong>Sustainability</strong> – Promoting environmentally
-            responsible digital practices that protect our planet.
-        </li>
+                <li>
+                    <strong>Sustainability</strong> – Promoting
+                    environmentally responsible digital practices
+                    that protect our planet.
+                </li>
 
-        <li>
-            <strong>Integrity</strong> – Maintaining honesty, transparency
-            and professionalism in everything we do.
-        </li>
+                <li>
+                    <strong>Integrity</strong> – Maintaining honesty,
+                    transparency and professionalism in everything
+                    we do.
+                </li>
 
-        <li>
-            <strong>Customer Satisfaction</strong> – Providing reliable
-            digital solutions that meet our customers' needs.
-        </li>
+                <li>
+                    <strong>Customer Satisfaction</strong> – Providing
+                    reliable digital solutions that meet our
+                    customers' needs.
+                </li>
 
-        <li>
-            <strong>Excellence</strong> – Delivering high-quality services
-            through continuous improvement and dedication.
-        </li>
+                <li>
+                    <strong>Excellence</strong> – Delivering high-quality
+                    services through continuous improvement and
+                    dedication.
+                </li>
 
-    </ul>
+            </ul>
 
-</section>
-
+        </section>
 
         <!-- CALL TO ACTION -->
         <section style="text-align:center; padding:30px;">
@@ -230,14 +244,18 @@
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Facebook">
+
                 <i class="fab fa-facebook-f"></i>
+
             </a>
 
             <a href="https://instagram.com/ecotech"
                target="_blank"
                rel="noopener noreferrer"
                aria-label="Instagram">
+
                 <i class="fab fa-instagram"></i>
+
             </a>
 
         </div>
@@ -255,10 +273,28 @@
 
         if (hamburger && navLinks) {
 
-            hamburger.addEventListener('click', function () {
+            function toggleMenu() {
 
                 navLinks.classList.toggle('active');
                 hamburger.classList.toggle('active');
+
+                hamburger.setAttribute(
+                    'aria-expanded',
+                    String(hamburger.classList.contains('active'))
+                );
+
+            }
+
+            hamburger.addEventListener('click', toggleMenu);
+
+            hamburger.addEventListener('keydown', function(event) {
+
+                if (event.key === 'Enter' || event.key === ' ') {
+
+                    event.preventDefault();
+                    toggleMenu();
+
+                }
 
             });
 
@@ -269,23 +305,32 @@
 
             const now = new Date();
 
-            const hours = String(now.getHours()).padStart(2, "0");
-            const minutes = String(now.getMinutes()).padStart(2, "0");
-            const seconds = String(now.getSeconds()).padStart(2, "0");
+            const hours =
+                String(now.getHours()).padStart(2, "0");
+
+            const minutes =
+                String(now.getMinutes()).padStart(2, "0");
+
+            const seconds =
+                String(now.getSeconds()).padStart(2, "0");
 
             const timeElement = document.getElementById("time");
 
             if (timeElement) {
+
                 timeElement.textContent =
                     hours + ":" + minutes + ":" + seconds;
+
             }
 
         }
 
         displayTime();
+
         setInterval(displayTime, 1000);
 
     </script>
 
 </body>
+
 </html>

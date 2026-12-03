@@ -1,205 +1,51 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services - EcoTech Solutions</title>
 
-    <link rel="stylesheet" href="../css/Style.css">
+    <!-- SEO: Page Title and Description -->
+    <title>Eco-Friendly IT Services | EcoTech Solutions</title>
 
+    <meta name="description"
+          content="Explore EcoTech Solutions services, including green web development, eco-friendly IT consulting, cloud and data solutions, sustainable digital marketing, and analytics.">
+
+    <meta name="author" content="EcoTech Solutions">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#008a55">
+
+    <!-- SEO: Social Media Sharing (Open Graph) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title"
+          content="Eco-Friendly IT Services | EcoTech Solutions">
+    <meta property="og:description"
+          content="Discover sustainable digital services that help businesses grow with EcoTech Solutions.">
+    <meta property="og:image" content="../Assets/logo.avif">
+
+    <!-- SEO: Twitter Sharing -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title"
+          content="Eco-Friendly IT Services | EcoTech Solutions">
+    <meta name="twitter:description"
+          content="Explore our green web development, cloud, consulting and digital marketing services.">
+    <meta name="twitter:image" content="../Assets/logo.avif">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
 
-    <style>
-        /* GALLERY */
-        .gallery-section {
-            padding: 40px 20px;
-            text-align: center;
-        }
-
-        .gallery-section h1 {
-            margin-bottom: 10px;
-        }
-
-        .gallery-description {
-            margin-bottom: 30px;
-        }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .gallery-trigger {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            background: white;
-            cursor: pointer;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .gallery-trigger:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-        }
-
-        .gallery-trigger img {
-            display: block;
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        .gallery-trigger span {
-            display: block;
-            padding-top: 12px;
-            color: #1b5e20;
-            font-weight: bold;
-        }
-
-        /* LIGHTBOX */
-        .lightbox[hidden] {
-            display: none !important;
-        }
-
-        .lightbox.show {
-            display: flex !important;
-            position: fixed;
-            inset: 0;
-            z-index: 99999;
-            width: 100%;
-            height: 100%;
-            padding: 70px 80px;
-            background: rgba(0,0,0,0.95);
-            justify-content: center;
-            align-items: center;
-        }
-
-        .lightbox-content {
-            max-width: 85%;
-            text-align: center;
-        }
-
-        #lightbox-image {
-            display: block;
-            max-width: 100%;
-            max-height: 75vh;
-            margin: auto;
-            object-fit: contain;
-            border: 3px solid white;
-            border-radius: 10px;
-        }
-
-        #lightbox-caption,
-        #image-counter {
-            color: white;
-            margin-top: 12px;
-            font-size: 18px;
-        }
-
-        .lightbox button {
-            position: absolute;
-            color: white;
-            background: #2e8b57;
-            border: none;
-            border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 28px;
-            cursor: pointer;
-            z-index: 100000;
-        }
-
-        .lightbox button:hover {
-            background: #43a047;
-        }
-
-        .lightbox .close {
-            top: 20px;
-            right: 20px;
-        }
-
-        .lightbox .prev {
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .lightbox .next {
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        body.lightbox-open {
-            overflow: hidden;
-        }
-
-        /* SERVICES */
-        .services-section {
-            padding: 30px;
-        }
-
-        .services-list {
-            max-width: 900px;
-            margin: 20px auto;
-            line-height: 2;
-        }
-
-        /* MOBILE */
-        @media screen and (max-width: 600px) {
-            .gallery {
-                grid-template-columns: 1fr;
-            }
-
-            .lightbox.show {
-                padding: 70px 55px;
-            }
-
-            .lightbox-content {
-                max-width: 100%;
-            }
-
-            #lightbox-image {
-                max-height: 65vh;
-            }
-
-            .lightbox button {
-                width: 42px;
-                height: 42px;
-                font-size: 22px;
-            }
-
-            .lightbox .prev {
-                left: 5px;
-            }
-
-            .lightbox .next {
-                right: 5px;
-            }
-
-            .lightbox .close {
-                top: 10px;
-                right: 10px;
-            }
-        }
-    </style>
 </head>
 
 <body>
 
     <!-- HEADER -->
     <header>
+
         <img src="../Assets/logo.avif"
              alt="EcoTech Solutions Logo"
              width="200"
@@ -213,19 +59,26 @@
             <a href="contect.html">Contact Us</a>
         </nav>
 
-        <div class="hamburger" aria-label="Toggle navigation"
-             aria-expanded="false" role="button" tabindex="0">
+        <div class="hamburger"
+             aria-label="Toggle navigation"
+             aria-expanded="false"
+             role="button"
+             tabindex="0">
+
             <span></span>
             <span></span>
             <span></span>
             <span></span>
+
         </div>
+
     </header>
 
     <main>
 
         <!-- INTRODUCTION -->
         <section>
+
             <h1>Welcome to Our Services</h1>
 
             <p style="text-align:center; padding:20px;">
@@ -235,13 +88,16 @@
             </p>
 
             <hr>
+
         </section>
 
         <!-- SERVICES -->
         <section class="services-section">
+
             <h1>Our Services</h1>
 
             <ul class="services-list">
+
                 <li>
                     <strong>Green Web Development</strong> –
                     Responsive websites built with sustainable hosting
@@ -269,7 +125,9 @@
                     <strong>Analytics & KPI Tracking</strong> –
                     Tools to measure traffic, conversions, and engagement.
                 </li>
+
             </ul>
+
         </section>
 
         <!-- GALLERY -->
@@ -309,6 +167,7 @@
                 </button>
 
             </div>
+
         </section>
 
     </main>
@@ -328,12 +187,14 @@
                 aria-label="Previous image">&#10094;</button>
 
         <div class="lightbox-content">
+
             <img id="lightbox-image"
                  src=""
                  alt="Enlarged gallery image">
 
             <p id="lightbox-caption"></p>
             <p id="image-counter"></p>
+
         </div>
 
         <button type="button"
@@ -344,30 +205,41 @@
 
     <!-- FOOTER -->
     <footer>
+
         <p>
             &copy; 2026 EcoTech Solutions |
             Designed with sustainability in mind
         </p>
 
         <div class="socials">
+
             <a href="https://facebook.com/ecotech"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               aria-label="Facebook">
+
                 <i class="fab fa-facebook-f"></i>
+
             </a>
 
             <a href="https://instagram.com/ecotech"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
                 <i class="fab fa-instagram"></i>
+
             </a>
+
         </div>
 
         <div class="timestamp" id="time"></div>
+
     </footer>
 
     <!-- JAVASCRIPT -->
     <script>
+
         document.addEventListener("DOMContentLoaded", function () {
 
             // NAVIGATION MENU
@@ -375,24 +247,32 @@
             const navLinks = document.querySelector(".nav-links");
 
             if (hamburger && navLinks) {
+
                 function toggleMenu() {
+
                     navLinks.classList.toggle("active");
                     hamburger.classList.toggle("active");
 
                     hamburger.setAttribute(
                         "aria-expanded",
-                        hamburger.classList.contains("active")
+                        String(hamburger.classList.contains("active"))
                     );
+
                 }
 
                 hamburger.addEventListener("click", toggleMenu);
 
                 hamburger.addEventListener("keydown", function(event) {
+
                     if (event.key === "Enter" || event.key === " ") {
+
                         event.preventDefault();
                         toggleMenu();
+
                     }
+
                 });
+
             }
 
             // GALLERY AND LIGHTBOX
@@ -400,18 +280,24 @@
                 document.querySelectorAll(".gallery-trigger");
 
             const lightbox = document.getElementById("lightbox");
+
             const lightboxImage =
                 document.getElementById("lightbox-image");
+
             const caption =
                 document.getElementById("lightbox-caption");
+
             const counter =
                 document.getElementById("image-counter");
 
             let currentImage = 0;
 
             function updateImage() {
+
                 const selectedButton = galleryButtons[currentImage];
+
                 const image = selectedButton.querySelector("img");
+
                 const name = selectedButton.querySelector("span");
 
                 lightboxImage.src = image.src;
@@ -422,48 +308,68 @@
 
                 counter.textContent =
                     (currentImage + 1) + " of " + galleryButtons.length;
+
             }
 
             function openLightbox(index) {
+
                 if (!galleryButtons.length) return;
 
                 currentImage = index;
+
                 updateImage();
 
                 lightbox.hidden = false;
+
                 lightbox.classList.add("show");
+
                 lightbox.setAttribute("aria-hidden", "false");
 
                 document.body.classList.add("lightbox-open");
+
             }
 
             function closeLightbox() {
+
                 lightbox.classList.remove("show");
+
                 lightbox.hidden = true;
+
                 lightbox.setAttribute("aria-hidden", "true");
 
                 document.body.classList.remove("lightbox-open");
+
             }
 
             function changeImage(direction) {
+
                 currentImage += direction;
 
                 if (currentImage >= galleryButtons.length) {
+
                     currentImage = 0;
+
                 }
 
                 if (currentImage < 0) {
+
                     currentImage = galleryButtons.length - 1;
+
                 }
 
                 updateImage();
+
             }
 
             // MAKE EVERY GALLERY IMAGE CLICKABLE
             galleryButtons.forEach(function(button, index) {
+
                 button.addEventListener("click", function() {
+
                     openLightbox(index);
+
                 });
+
             });
 
             // LIGHTBOX BUTTONS
@@ -472,40 +378,57 @@
 
             lightbox.querySelector(".prev")
                 .addEventListener("click", function() {
+
                     changeImage(-1);
+
                 });
 
             lightbox.querySelector(".next")
                 .addEventListener("click", function() {
+
                     changeImage(1);
+
                 });
 
             // CLOSE WHEN CLICKING THE DARK BACKGROUND
             lightbox.addEventListener("click", function(event) {
+
                 if (event.target === lightbox) {
+
                     closeLightbox();
+
                 }
+
             });
 
             // KEYBOARD CONTROLS
             document.addEventListener("keydown", function(event) {
+
                 if (lightbox.hidden) return;
 
                 if (event.key === "Escape") {
+
                     closeLightbox();
+
                 }
 
                 if (event.key === "ArrowRight") {
+
                     changeImage(1);
+
                 }
 
                 if (event.key === "ArrowLeft") {
+
                     changeImage(-1);
+
                 }
+
             });
 
             // LIVE CLOCK
             function displayTime() {
+
                 const timeElement = document.getElementById("time");
 
                 if (!timeElement) return;
@@ -523,13 +446,18 @@
 
                 timeElement.textContent =
                     hours + ":" + minutes + ":" + seconds;
+
             }
 
             displayTime();
+
             setInterval(displayTime, 1000);
 
         });
+
     </script>
 
 </body>
+
 </html>
+```
