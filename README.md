@@ -59,6 +59,25 @@ It was built as part of a practical learning project, aligning with the POE chec
 ---
 ### Part 3
 
+SEO Improvements
+The updated pages use page-specific metadata intended to help search
+engines and social platforms understand each page.
+
+Metadata includes:
+- title --- the title shown in browser tabs and commonly used in
+  search results.
+- meta name="description" --- a concise description of the page.
+- meta name="author" --- identifies the site author or organisation.
+- meta name="robots" --- provides indexing instructions.
+- meta name="theme-color" --- sets the browser theme colour where
+  supported.
+- Open Graph tags --- provide title, description, type, and image
+  information for social sharing.
+- Twitter Card tags --- provide information for link previews on
+  supported platforms.
+SEO metadata can improve how pages are described and presented, but it
+does not guarantee a particular search ranking.
+
 Functionality: JavaScript enhancements (Interactive Elements)
 
 Image lightbox on the About Us page (about.html, Style.css).
