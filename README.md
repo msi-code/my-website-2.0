@@ -59,6 +59,40 @@ It was built as part of a practical learning project, aligning with the POE chec
 ---
 ### Part 3
 
+Gallery and Lightbox Functionality
+
+The EcoTech Solutions website includes an interactive image gallery that allows visitors to view company photographs and team images.
+
+Gallery Features
+
+Displays multiple company and team photographs.
+
+Images can be clicked to open an enlarged view.
+
+Uses a lightbox overlay to display selected images.
+
+Allows visitors to close the enlarged image and return to the gallery.
+
+Uses HTML, CSS, and JavaScript to provide the interactive experience.
+
+Supports image descriptions through alt attributes for accessibility.
+
+How to Test the Gallery
+
+Open the website in your browser using VS Code Live Server.
+
+Navigate to the Gallery section.
+
+Click on one of the displayed photographs.
+
+Check that the enlarged image opens in the lightbox.
+
+Close the lightbox and confirm that you return to the gallery.
+
+Gallery Files
+
+The gallery uses images stored in the Assets/ folder.
+
 SEO Improvements
 The updated pages use page-specific metadata intended to help search
 engines and social platforms understand each page.
